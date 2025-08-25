@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VeinHost — Modern Minecraft Hosting</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            vein: {
+              50: '#ffe5e5', 100: '#ffc7c7', 200: '#ff9c9c', 300: '#ff6f6f', 400: '#ff3b3b',
+              500: '#ef1b1b', 600: '#d11212', 700: '#b30d0d', 800: '#8b0909', 900: '#5f0505'
+            }
+          },
+          boxShadow: {
+            glow: '0 0 25px rgba(239, 27, 27, .45)'
+          },
+          keyframes: {
+            float: { '0%,100%': { transform: 'translateY(0px)' }, '50%': { transform: 'translateY(-6px)' } },
+            pulseRing: {
+              '0%': { boxShadow: '0 0 0 0 rgba(239,27,27,.55)' },
+              '70%': { boxShadow: '0 0 0 16px rgba(239,27,27,0)' },
+              '100%': { boxShadow: '0 0 0 0 rgba(239,27,27,0)' }
+            }
+          },
+          animation: {
+            float: 'float 5s ease-in-out infinite',
+            pulseRing: 'pulseRing 2s cubic-bezier(0.66, 0, 0, 1) infinite'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html, body { background: #0b0b0d; color: #f3f4f6; }
+    .glass { background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02)); backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,.08); }
+    .gradient-red { background-image: radial-gradient(80% 60% at 50% -10%, rgba(239,27,27,.25), transparent), radial-gradient(50% 40% at 100% 0%, rgba(239,27,27,.12), transparent); }
+    .hidden-view{ display:none; }
+  </style>
+</head>
+<body class="min-h-screen gradient-red">
+  <!-- Top Nav -->
+  <header class="sticky top-0 z-40 border-b border-white/10 bg-black/50 backdrop-blur">
+    <div class="mx-auto max-w-7xl px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="h-8 w-8 rounded-xl bg-vein-600 animate-pulseRing"></div>
+        <span class="text-xl font-extrabold tracking-wide"><span class="text-white">Vein</span><span class="text-vein-500">Host</span></span>
+      </div>
+      <nav class="hidden md:flex items-center gap-6 text-sm">
+        <button data-goto="home" class="hover:text-vein-300">Home</button>
+        <button data-goto="pricing" class="hover:text-vein-300">Pricing</button>
+        <button data-goto="login" class="hover:text-vein-300">Login</button>
+        <button data-goto="register" class="hover:text-vein-300">Register</button>
+        <button data-goto="dashboard" class="hover:text-vein-300">Dashboard</button>
+        <a href="https://discord.gg/V8dCnf9xqX" target="_blank" class="inline-flex items-center gap-2 rounded-lg bg-vein-600 px-3 py-1.5 font-semibold shadow-glow hover:bg-vein-500">
+          <!-- Discord icon -->
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24"><path d="M20.317 4.369A19.791 19.791 0 0016.558 3a13.125 13.125 0 00-.651 1.35 18.986 18.986 0 00-5.814 0A13.105 13.105 0 009.442 3a19.736 19.736 0 00-3.758 1.369C2.59 8.048 1.951 11.61 2.134 15.125A19.9 19.9 0 007.06 17.5a14.03 14.03 0 001.12-1.82 12.9 12.9 0 01-1.8-.87c.15-.11.297-.224.44-.34a13.3 13.3 0 0010.36 0c.144.118.29.232.44.34-.57.32-1.17.6-1.8.87.33.63.71 1.24 1.12 1.82a19.87 19.87 0 004.926-2.375c.25-4.375-.41-7.937-2.45-10.756zM9.59 13.5c-.86 0-1.56-.9-1.56-2s.7-2 1.56-2c.86 0 1.56.9 1.56 2s-.7 2-1.56 2zm4.82 0c-.86 0-1.56-.9-1.56-2s.7-2 1.56-2 1.56.9 1.56 2-.7 2-1.56 2z"/></svg>
+          Discord Credits
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Views wrapper -->
+  <main class="mx-auto max-w-7xl px-4">
+
+    <!-- HOME / HERO -->
+    <section id="view-home" class="py-16">
+      <div class="grid items-center gap-10 md:grid-cols-2">
+        <div>
+          <h1 class="text-4xl md:text-6xl font-black leading-tight">
+            Power your world with <span class="text-vein-500">VeinHost</span>
+          </h1>
+          <p class="mt-4 text-white/70 max-w-xl">Fast, affordable Minecraft hosting. Dark mode, red accents, clean UX. Launch in seconds and manage with a beautiful dashboard.</p>
+          <div class="mt-6 flex flex-wrap gap-3">
+            <button data-goto="pricing" class="rounded-xl bg-vein-600 px-5 py-3 font-semibold shadow-glow transition hover:-translate-y-0.5 hover:bg-vein-500">View Pricing</button>
+            <button data-goto="register" class="rounded-xl border border-white/15 px-5 py-3 font-semibold hover:border-vein-500 hover:text-vein-300">Create Account</button>
+          </div>
+          <div class="mt-6 flex items-center gap-4 text-xs text-white/60">
+            <div class="h-2 w-2 rounded-full bg-vein-500 animate-pulse"></div>
+            <span>Instant setup • DDoS protected • File manager • Console</span>
+          </div>
+        </div>
+        <div class="glass rounded-3xl p-6 shadow-glow animate-float">
+          <!-- Mock panel preview -->
+          <div class="flex gap-2 mb-3">
+            <span class="h-3 w-3 rounded-full bg-red-500"></span>
+            <span class="h-3 w-3 rounded-full bg-yellow-400"></span>
+            <span class="h-3 w-3 rounded-full bg-green-500"></span>
+          </div>
+          <div class="grid gap-4 md:grid-cols-2">
+            <div class="rounded-xl border border-white/10 p-4">
+              <div class="text-sm text-white/60">Servers</div>
+              <div class="mt-2 space-y-2">
+                <div class="rounded-lg bg-black/40 p-3">Survival • 4GB • server1.vein</div>
+                <div class="rounded-lg bg-black/40 p-3">Skyblock • 6GB • server2.vein</div>
+              </div>
+            </div>
+            <div class="rounded-xl border border-white/10 p-4">
+              <div class="text-sm text-white/60">Console</div>
+              <pre class="mt-2 h-28 overflow-auto rounded-lg bg-black/70 p-3 text-xs">[INFO] Starting server...
+[INFO] Loading plugins
+[DONE] Ready on :25565</pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section id="view-pricing" class="hidden-view py-12">
+      <h2 class="mb-8 text-center text-3xl font-extrabold">Plans & Pricing</h2>
+      <div class="grid gap-6 md:grid-cols-3">
+        <!-- Free -->
+        <div class="glass rounded-2xl p-6 shadow-glow hover:shadow-[0_0_40px_rgba(239,27,27,.35)] transition">
+          <h3 class="text-xl font-bold text-vein-300">Free</h3>
+          <p class="mt-1 text-white/60">4 GB RAM • 2 Cores</p>
+          <ul class="mt-4 space-y-2 text-sm text-white/70">
+            <li>• Instant setup</li>
+            <li>• Basic support</li>
+            <li>• 1 server</li>
+          </ul>
+          <button data-goto="register" class="mt-6 w-full rounded-xl bg-white/10 px-4 py-2 font-semibold hover:bg-white/15">Get Started</button>
+        </div>
+        <!-- Popular -->
+        <div class="relative glass rounded-2xl p-6 shadow-glow ring-2 ring-vein-600">
+          <span class="absolute -top-3 right-4 rounded-full bg-vein-600 px-3 py-1 text-xs font-bold">Most Popular</span>
+          <h3 class="text-xl font-bold text-vein-300">16 GB • 6 Cores</h3>
+          <p class="mt-1 text-white/60">$4 / month • Unlimited offer</p>
+          <ul class="mt-4 space-y-2 text-sm text-white/70">
+            <li>• Priority resources</li>
+            <li>• Discord credits bonus</li>
+            <li>• 3 servers</li>
+          </ul>
+          <form action="https://www.paypal.com/donate" method="post" target="_blank" class="mt-6">
+            <input type="hidden" name="business" value="milkaytpro@gmail.com">
+            <input type="hidden" name="currency_code" value="USD">
+            <input type="hidden" name="amount" value="4">
+            <button class="w-full rounded-xl bg-vein-600 px-4 py-2 font-semibold shadow-glow hover:bg-vein-500">Pay with PayPal</button>
+          </form>
+        </div>
+        <!-- Other tiers -->
+        <div class="space-y-6">
+          <div class="glass rounded-2xl p-6">
+            <h3 class="font-bold">6 GB • 3 Cores</h3>
+            <p class="text-sm text-white/60">$1 / month</p>
+            <form action="https://www.paypal.com/donate" method="post" target="_blank" class="mt-3">
+              <input type="hidden" name="business" value="milkaytpro@gmail.com"><input type="hidden" name="currency_code" value="USD"><input type="hidden" name="amount" value="1">
+              <button class="w-full rounded-lg bg-white/10 px-3 py-2 hover:bg-white/15">Buy</button>
+            </form>
+          </div>
+          <div class="glass rounded-2xl p-6">
+            <h3 class="font-bold">12 GB • 6 Cores</h3>
+            <p class="text-sm text-white/60">$3 / month</p>
+            <form action="https://www.paypal.com/donate" method="post" target="_blank" class="mt-3">
+              <input type="hidden" name="business" value="milkaytpro@gmail.com"><input type="hidden" name="currency_code" value="USD"><input type="hidden" name="amount" value="3">
+              <button class="w-full rounded-lg bg-white/10 px-3 py-2 hover:bg-white/15">Buy</button>
+            </form>
+          </div>
+          <div class="glass rounded-2xl p-6">
+            <h3 class="font-bold">32 GB • 6 Cores</h3>
+            <p class="text-sm text-white/60">$10 / month</p>
+            <form action="https://www.paypal.com/donate" method="post" target="_blank" class="mt-3">
+              <input type="hidden" name="business" value="milkaytpro@gmail.com"><input type="hidden" name="currency_code" value="USD"><input type="hidden" name="amount" value="10">
+              <button class="w-full rounded-lg bg-white/10 px-3 py-2 hover:bg-white/15">Buy</button>
+            </form>
+          </div>
+          <div class="glass rounded-2xl p-6">
+            <h3 class="font-bold">64 GB • 6 Cores</h3>
+            <p class="text-sm text-white/60">$15 / month</p>
+            <form action="https://www.paypal.com/donate" method="post" target="_blank" class="mt-3">
+              <input type="hidden" name="business" value="milkaytpro@gmail.com"><input type="hidden" name="currency_code" value="USD"><input type="hidden" name="amount" value="15">
+              <button class="w-full rounded-lg bg-white/10 px-3 py-2 hover:bg-white/15">Buy</button>
+            </form>
+          </div>
+          <div class="glass rounded-2xl p-6">
+            <h3 class="font-bold">128 GB • 12 Cores</h3>
+            <p class="text-sm text-white/60">$25 / month</p>
+            <form action="https://www.paypal.com/donate" method="post" target="_blank" class="mt-3">
+              <input type="hidden" name="business" value="milkaytpro@gmail.com"><input type="hidden" name="currency_code" value="USD"><input type="hidden" name="amount" value="25">
+              <button class="w-full rounded-lg bg-white/10 px-3 py-2 hover:bg-white/15">Buy</button>
+            </form>
+          </div>
+        </div>
+      </div>
+      <div class="mt-8 text-center">
+        <a href="https://discord.gg/V8dCnf9xqX" target="_blank" class="inline-flex items-center gap-2 rounded-xl border border-white/10 px-5 py-2 font-semibold hover:border-vein-500 hover:text-vein-300">💬 Join Discord for Credits</a>
+      </div>
+    </section>
+
+    <!-- AUTH -->
+    <section id="view-login" class="hidden-view py-16">
+      <div class="mx-auto max-w-md glass rounded-2xl p-8 shadow-glow">
+        <h2 class="mb-6 text-center text-3xl font-bold">Welcome back</h2>
+        <input type="email" placeholder="Email" class="mb-3 w-full rounded-lg border border-white/10 bg-black/40 px-4 py-3 focus:border-vein-500 outline-none" />
+        <input type="password" placeholder="Password" class="mb-4 w-full rounded-lg border border-white/10 bg-black/40 px-4 py-3 focus:border-vein-500 outline-none" />
+        <button data-goto="dashboard" class="w-full rounded-xl bg-vein-600 px-4 py-3 font-semibold shadow-glow hover:bg-vein-500">Login</button>
+        <p class="mt-4 text-center text-sm text-white/60">No account? <button data-goto="register" class="text-vein-300 hover:underline">Register</button></p>
+      </div>
+    </section>
+
+    <section id="view-register" class="hidden-view py-16">
+      <div class="mx-auto max-w-md glass rounded-2xl p-8 shadow-glow">
+        <h2 class="mb-6 text-center text-3xl font-bold">Create your account</h2>
+        <input type="text" placeholder="Username" class="mb-3 w-full rounded-lg border border-white/10 bg-black/40 px-4 py-3 focus:border-vein-500 outline-none" />
+        <input type="email" placeholder="Email" class="mb-3 w-full rounded-lg border border-white/10 bg-black/40 px-4 py-3 focus:border-vein-500 outline-none" />
+        <input type="password" placeholder="Password" class="mb-4 w-full rounded-lg border border-white/10 bg-black/40 px-4 py-3 focus:border-vein-500 outline-none" />
+        <button data-goto="dashboard" class="w-full rounded-xl bg-vein-600 px-4 py-3 font-semibold shadow-glow hover:bg-vein-500">Create Account</button>
+      </div>
+    </section>
+
+    <!-- DASHBOARD -->
+    <section id="view-dashboard" class="hidden-view py-10">
+      <div class="grid gap-6 md:grid-cols-[260px_1fr]">
+        <!-- Sidebar -->
+        <aside class="glass rounded-2xl p-4">
+          <div class="mb-4 flex items-center gap-3">
+            <div class="h-10 w-10 rounded-xl bg-vein-600"></div>
+            <div>
+              <div class="font-bold">VeinHost</div>
+              <div class="text-xs text-white/60">Dashboard</div>
+            </div>
+          </div>
+          <nav class="space-y-1 text-sm">
+            <button data-tab="servers" class="tab-btn w-full rounded-lg px-3 py-2 text-left hover:bg-white/5">🖥️ Servers</button>
+            <button data-tab="files" class="tab-btn w-full rounded-lg px-3 py-2 text-left hover:bg-white/5">📁 File Manager</button>
+            <button data-tab="console" class="tab-btn w-full rounded-lg px-3 py-2 text-left hover:bg-white/5">>_ Console</button>
+            <button data-tab="billing" class="tab-btn w-full rounded-lg px-3 py-2 text-left hover:bg-white/5">💳 Billing</button>
+            <button data-tab="settings" class="tab-btn w-full rounded-lg px-3 py-2 text-left hover:bg-white/5">⚙️ Settings</button>
+          </nav>
+        </aside>
+
+        <!-- Content -->
+        <div class="space-y-6">
+          <!-- Servers -->
+          <div data-panel="servers" class="glass rounded-2xl p-6">
+            <div class="mb-4 flex items-center justify-between">
+              <h3 class="text-xl font-bold">My Servers</h3>
+              <div class="flex gap-2">
+                <select class="rounded-lg border border-white/10 bg-black/40 px-3 py-2 text-sm">
+                  <option>Minecraft</option>
+                </select>
+              <button class="rounded-lg bg-vein-600 px-3 py-2 text-sm font-semibold hover:bg-vein-500">Create Server</button>
+              </div>
+            </div>
+            <div class="grid gap-4 md:grid-cols-2">
+              <div class="rounded-xl border border-white/10 p-4">
+                <div class="flex items-center justify-between">
+                  <div>
+                    <div class="font-semibold">Survival</div>
+                    <div class="text-xs text-white/60">4 GB • 2 Cores • server1.vein</div>
+                  </div>
+                  <span class="rounded bg-white/10 px-2 py-1 text-xs">Online</span>
+                </div>
+                <div class="mt-3 flex gap-2">
+                  <button data-tab="files" class="rounded-lg border border-white/10 px-3 py-1.5 text-sm hover:border-vein-500">Files</button>
+                  <button data-tab="console" class="rounded-lg border border-white/10 px-3 py-1.5 text-sm hover:border-vein-500">Console</button>
+                </div>
+              </div>
+              <div class="rounded-xl border border-white/10 p-4">
+                <div class="flex items-center justify-between">
+                  <div>
+                    <div class="font-semibold">Skyblock</div>
+                    <div class="text-xs text-white/60">6 GB • 3 Cores • server2.vein</div>
+                  </div>
+                  <span class="rounded bg-white/10 px-2 py-1 text-xs">Stopped</span>
+                </div>
+                <div class="mt-3 flex gap-2">
+                  <button data-tab="files" class="rounded-lg border border-white/10 px-3 py-1.5 text-sm hover:border-vein-500">Files</button>
+                  <button data-tab="console" class="rounded-lg border border-white/10 px-3 py-1.5 text-sm hover:border-vein-500">Console</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- File Manager -->
+          <div data-panel="files" class="glass rounded-2xl p-6 hidden">
+            <div class="mb-4 flex items-center justify-between">
+              <h3 class="text-xl font-bold">File Manager</h3>
+              <button class="rounded-lg bg-white/10 px-3 py-2 text-sm hover:bg-white/15">Upload</button>
+            </div>
+            <div class="grid grid-cols-2 gap-3 md:grid-cols-4">
+              <div class="rounded-lg bg-black/40 p-3">📁 plugins/</div>
+              <div class="rounded-lg bg-black/40 p-3">📄 server.properties</div>
+              <div class="rounded-lg bg-black/40 p-3">📄 eula.txt</div>
+              <div class="rounded-lg bg-black/40 p-3">📄 ops.json</div>
+              <div class="rounded-lg bg-black/40 p-3">🧩 EssentialsX.jar</div>
+              <div class="rounded-lg bg-black/40 p-3">🧩 WorldEdit.jar</div>
+            </div>
+          </div>
+
+          <!-- Console -->
+          <div data-panel="console" class="glass rounded-2xl p-6 hidden">
+            <h3 class="mb-3 text-xl font-bold">Server Console</h3>
+            <div class="rounded-xl border border-white/10 bg-black/70 p-3">
+              <pre id="consoleOut" class="h-56 overflow-auto text-xs">[00:00:00] INFO  Booting PaperMC 1.20
+[00:00:02] INFO  Loading plugins...
+[00:00:03] DONE  Started on 0.0.0.0:25565</pre>
+            </div>
+            <div class="mt-3 flex gap-2">
+              <input id="consoleIn" class="w-full rounded-lg border border-white/10 bg-black/40 px-3 py-2 text-sm outline-none focus:border-vein-500" placeholder="> type a command" />
+              <button id="sendCmd" class="rounded-lg bg-vein-600 px-4 py-2 text-sm font-semibold hover:bg-vein-500">Send</button>
+            </div>
+          </div>
+
+          <!-- Billing -->
+          <div data-panel="billing" class="glass rounded-2xl p-6 hidden">
+            <h3 class="mb-3 text-xl font-bold">Billing</h3>
+            <div class="grid gap-4 md:grid-cols-2">
+              <div class="rounded-xl border border-white/10 p-4">
+                <div class="font-semibold">16 GB • 6 Cores</div>
+                <div class="text-sm text-white/60">$4 / month</div>
+                <form action="https://www.paypal.com/donate" method="post" target="_blank" class="mt-3">
+                  <input type="hidden" name="business" value="milkaytpro@gmail.com">
+                  <input type="hidden" name="currency_code" value="USD">
+                  <input type="hidden" name="amount" value="4">
+                  <button class="w-full rounded-lg bg-vein-600 px-3 py-2 font-semibold hover:bg-vein-500">Pay with PayPal</button>
+                </form>
+              </div>
+              <div class="rounded-xl border border-white/10 p-4">
+                <div class="font-semibold">Discord Credits</div>
+                <p class="text-sm text-white/60">Join our server to redeem credits.</p>
+                <a href="https://discord.gg/V8dCnf9xqX" target="_blank" class="mt-3 inline-flex w-full items-center justify-center rounded-lg border border-white/10 px-3 py-2 font-semibold hover:border-vein-500 hover:text-vein-300">Join Discord</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Settings -->
+          <div data-panel="settings" class="glass rounded-2xl p-6 hidden">
+            <h3 class="mb-3 text-xl font-bold">Settings</h3>
+            <div class="grid gap-4 md:grid-cols-2">
+              <label class="block">
+                <div class="mb-1 text-sm text-white/60">Account Email</div>
+                <input class="w-full rounded-lg border border-white/10 bg-black/40 px-3 py-2" placeholder="user@example.com" />
+              </label>
+              <label class="block">
+                <div class="mb-1 text-sm text-white/60">Display Name</div>
+                <input class="w-full rounded-lg border border-white/10 bg-black/40 px-3 py-2" placeholder="Player123" />
+              </label>
+            </div>
+            <button class="mt-4 rounded-lg bg-white/10 px-4 py-2 text-sm hover:bg-white/15">Save</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="mt-16 border-t border-white/10 py-10 text-center text-sm text-white/60">
+    © 2025 VeinHost • Dark mode • Red identity • <a href="https://discord.gg/V8dCnf9xqX" class="text-vein-400 hover:underline" target="_blank">Discord</a>
+  </footer>
+
+  <script>
+    // Simple in-page router
+    const views = {
+      home: document.getElementById('view-home'),
+      pricing: document.getElementById('view-pricing'),
+      login: document.getElementById('view-login'),
+      register: document.getElementById('view-register'),
+      dashboard: document.getElementById('view-dashboard')
+    };
+    function show(view){
+      Object.values(views).forEach(v => v.classList.add('hidden-view'));
+      (views[view]||views.home).classList.remove('hidden-view');
+      window.scrollTo({top:0, behavior:'smooth'});
+    }
+    document.querySelectorAll('[data-goto]').forEach(btn=>{
+      btn.addEventListener('click',()=>show(btn.getAttribute('data-goto')))
+    });
+    // Default view
+    show('home');
+
+    // Dashboard tabs
+    const panelGroups = document.querySelectorAll('[data-panel]');
+    function openPanel(name){
+      panelGroups.forEach(p=>p.classList.add('hidden'));
+      const el = document.querySelector('[data-panel="'+name+'"]');
+      if(el) el.classList.remove('hidden');
+    }
+    document.querySelectorAll('.tab-btn').forEach(b=>{
+      b.addEventListener('click',()=>{
+        openPanel(b.getAttribute('data-tab'))
+      })
+    });
+    openPanel('servers');
+
+    // Fake console
+    const out = document.getElementById('consoleOut');
+    const input = document.getElementById('consoleIn');
+    const send = document.getElementById('sendCmd');
+    if(send) send.addEventListener('click',()=>{
+      if(!input.value) return;
+      out.textContent += "\n> " + input.value;
+      input.value = '';
+      out.scrollTop = out.scrollHeight;
+    });
+  </script>
+</body>
+</html>
